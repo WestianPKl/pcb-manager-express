@@ -1,0 +1,2254 @@
+{
+  "info": {
+    "_postman_id": "4fd8e446-09be-43b5-b2e3-8787c77425a3",
+    "name": "PCB_Manager",
+    "description": "API request test for BOM Dashboard Backend.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "39968598"
+  },
+  "item": [
+    {
+      "name": "User",
+      "item": [
+        {
+          "name": "Get Users",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/user/users",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "user",
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get User",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/user/user/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "user",
+                "user",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\": \"Xyz\",\r\n    \"name\": \"Abc\",\r\n    \"surname\": \"Def\",\r\n    \"email\": \"xyz@abc.com\",\r\n    \"password\": \"abc\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/user/user",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "user",
+                "user"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reset Password Token",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"xyz@abc.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/user/reset-password-request",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "user",
+                "reset-password-request"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reset Password",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"password\": \"def\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/user/reset-password/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "user",
+                "reset-password",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\": \"df\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/user/user/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "user",
+                "user",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\": \"df\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/user/profile",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "user",
+                "profile"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/user/user/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "user",
+                "user",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Data",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/user/data",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "user",
+                "data"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const responseJson = pm.response.json();\r",
+                  "const token = responseJson.data.token;\r",
+                  "pm.environment.set(\"zadToken\", token);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\": \"Westian\",\r\n    \"password\": \"abc\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/user/login",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "user",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Logout User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const responseJson = pm.response.json();\r",
+                  "const token = responseJson.data.token;\r",
+                  "pm.environment.set(\"zadToken\", token);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/user/logout",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "user",
+                "logout"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Get Permission Functionalities",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/admin/functionalities",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "admin",
+                "functionalities"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Permission Functionality",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/admin/functionality/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "admin",
+                "functionality",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Permission Functionality",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"adb\",\r\n    \"description\": \"ABC\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/admin/functionality",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "admin",
+                "functionality"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Permission Functionality",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"def\",\r\n    \"description\": \"fg\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/admin/functionality/5",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "admin",
+                "functionality",
+                "5"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Permission Functionality",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/admin/functionality/5",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "admin",
+                "functionality",
+                "5"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Permission Access Levels",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/admin/access-levels",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "admin",
+                "access-levels"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Permission Access Level",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/admin/access-level/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "admin",
+                "access-level",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Permission Access Level",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"accessLevel\": 5,\r\n    \"name\": \"SUPER\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/admin/access-level",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "admin",
+                "access-level"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Permission Access Level",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"SUPERA\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/admin/access-level/5",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "admin",
+                "access-level",
+                "5"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Permission Access Level",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/admin/access-level/5",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "admin",
+                "access-level",
+                "5"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Permissions",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/admin/permissions",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "admin",
+                "permissions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Permission",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/admin/permission/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "admin",
+                "permission",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Permission",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"users\",\r\n    \"accessLevel\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/admin/permission",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "admin",
+                "permission"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Permission",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"users\",\r\n    \"accessLevel\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/admin/permission/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "admin",
+                "permission",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Permission",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/admin/permission/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "admin",
+                "permission",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create User Permission",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"userId\": 1,\r\n    \"permissionId\": 2\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/admin/user-permission",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "admin",
+                "user-permission"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete User Permission",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"permissionId\": 2\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/admin/user-permission/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "admin",
+                "user-permission",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Device",
+      "item": [
+        {
+          "name": "Get Devices",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/device/devices",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "devices"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Device",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/device/device/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "device",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Device",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"ESP123\",\r\n    \"description\": \"ESP123 logger\",\r\n    \"serialNumber\": \"ABC-1234\",\r\n    \"pcbId\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/device/device",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "device"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Device",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"ESP123\",\r\n    \"description\": \"ESP123 logger\",\r\n    \"serialNumber\": \"ABC-1234\",\r\n    \"pcbId\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/device/device/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "device",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Device",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/device/device/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "device",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Inventory",
+      "item": [
+        {
+          "name": "Get Inventory Types",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/inventory/inventory-types",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "inventory",
+                "inventory-types"
+              ]
+            },
+            "description": "Get all equipment types (filter data by json body)."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Inventory Type",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/inventory/inventory-type/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "inventory",
+                "inventory-type",
+                "1"
+              ]
+            },
+            "description": "Get one equipment type by ID."
+          },
+          "response": []
+        },
+        {
+          "name": "Add Inventory Type",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"LED\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/inventory/inventory-type",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "inventory",
+                "inventory-type"
+              ]
+            },
+            "description": "Add new equipment type."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Inventory Type",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Capacitor\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/inventory/inventory-type/5",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "inventory",
+                "inventory-type",
+                "5"
+              ]
+            },
+            "description": "Update existing equipment type."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Inventory Type",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/inventory/inventory-type/5",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "inventory",
+                "inventory-type",
+                "5"
+              ]
+            },
+            "description": "Delete existing equipment type."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Inventory Surface Mounts",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/inventory/inventory-surface-mounts",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "inventory",
+                "inventory-surface-mounts"
+              ]
+            },
+            "description": "Get all equipment types (filter data by json body)."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Inventory Surface Mount",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/inventory/inventory-surface-mount/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "inventory",
+                "inventory-surface-mount",
+                "1"
+              ]
+            },
+            "description": "Get one equipment type by ID."
+          },
+          "response": []
+        },
+        {
+          "name": "Add Inventory Surface Mount",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"SMD\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/inventory/inventory-surface-mount",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "inventory",
+                "inventory-surface-mount"
+              ]
+            },
+            "description": "Add new equipment type."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Inventory Surface Mount",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"THT\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/inventory/inventory-surface-mount/5",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "inventory",
+                "inventory-surface-mount",
+                "5"
+              ]
+            },
+            "description": "Update existing equipment type."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Inventory Surface Mount",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/inventory/inventory-surface-mount/5",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "inventory",
+                "inventory-surface-mount",
+                "5"
+              ]
+            },
+            "description": "Delete existing equipment type."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Inventory Packages",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/inventory/inventory-packages",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "inventory",
+                "inventory-packages"
+              ]
+            },
+            "description": "Get all equipment types (filter data by json body)."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Inventory Package",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/inventory/inventory-package/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "inventory",
+                "inventory-package",
+                "1"
+              ]
+            },
+            "description": "Get one equipment type by ID."
+          },
+          "response": []
+        },
+        {
+          "name": "Add Inventory Package",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"SO8\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/inventory/inventory-package",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "inventory",
+                "inventory-package"
+              ]
+            },
+            "description": "Add new equipment type."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Inventory Package",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"TSSOP8\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/inventory/inventory-package/5",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "inventory",
+                "inventory-package",
+                "5"
+              ]
+            },
+            "description": "Update existing equipment type."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Inventory Package",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/inventory/inventory-package/5",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "inventory",
+                "inventory-package",
+                "5"
+              ]
+            },
+            "description": "Delete existing equipment type."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Inventory Shops",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/inventory/inventory-shops",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "inventory",
+                "inventory-shops"
+              ]
+            },
+            "description": "Get all equipment types (filter data by json body)."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Inventory Shop",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/inventory/inventory-shop/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "inventory",
+                "inventory-shop",
+                "1"
+              ]
+            },
+            "description": "Get one equipment type by ID."
+          },
+          "response": []
+        },
+        {
+          "name": "Add Inventory Shop",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"TME\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/inventory/inventory-shop",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "inventory",
+                "inventory-shop"
+              ]
+            },
+            "description": "Add new equipment type."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Inventory Shop",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Botland\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/inventory/inventory-shop/5",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "inventory",
+                "inventory-shop",
+                "5"
+              ]
+            },
+            "description": "Update existing equipment type."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Inventory Shop",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/inventory/inventory-shop/5",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "inventory",
+                "inventory-shop",
+                "5"
+              ]
+            },
+            "description": "Delete existing equipment type."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Inventories",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/inventory/inventories",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "inventory",
+                "inventories"
+              ]
+            },
+            "description": "Get all equipment types (filter data by json body)."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Inventory",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/inventory/inventory/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "inventory",
+                "inventory",
+                "1"
+              ]
+            },
+            "description": "Get one equipment type by ID."
+          },
+          "response": []
+        },
+        {
+          "name": "Add Inventory",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"STM32L4\",\r\n    \"manufacturerNumber\": \"STM32L4\",\r\n    \"parametes\": \"YYYY\",\r\n    \"lowThershold\": 5,\r\n    \"comment\": \"ABC\",\r\n    \"inventoryTypeId\": 1,\r\n    \"inventoryPackageId\": 1,\r\n    \"inventorySurfaceMountId\": 1,\r\n    \"inventoryShopId\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/inventory/inventory",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "inventory",
+                "inventory"
+              ]
+            },
+            "description": "Add new equipment type."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Inventory",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"STM32L4\",\r\n    \"manufacturerNumber\": \"STM32L4\",\r\n    \"parametes\": \"YYYY\",\r\n    \"lowThershold\": 5,\r\n    \"comment\": \"ABC\",\r\n    \"inventoryTypeId\": 1,\r\n    \"inventoryPackageId\": 1,\r\n    \"inventorySurfaceMountId\": 1,\r\n    \"inventoryShopId\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/inventory/inventory/5",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "inventory",
+                "inventory",
+                "5"
+              ]
+            },
+            "description": "Update existing equipment type."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Inventory",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/inventory/inventory/5",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "inventory",
+                "inventory",
+                "5"
+              ]
+            },
+            "description": "Delete existing equipment type."
+          },
+          "response": []
+        },
+        {
+          "name": "Set Inventory Stock",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"inventoryId\": 1,\r\n    \"quantity\": 10,\r\n    \"note\": \"ABC\",\r\n    \"reason\": \"correction\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/inventory/inventory/1/stock",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "inventory",
+                "inventory",
+                "1",
+                "stock"
+              ]
+            },
+            "description": "Update existing equipment type."
+          },
+          "response": []
+        },
+        {
+          "name": "Adjust Inventory Stock",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"inventoryId\": 1,\r\n    \"delta\": 5,\r\n    \"note\": \"ABC\",\r\n    \"reason\": \"correction\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/inventory/inventory/1/stock/adjust",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "inventory",
+                "inventory",
+                "1",
+                "stock",
+                "adjust"
+              ]
+            },
+            "description": "Update existing equipment type."
+          },
+          "response": []
+        }
+      ],
+      "description": "Contains API requests for Inventory module.",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "exec": [
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PCB",
+      "item": [
+        {
+          "name": "Get PCBs",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/pcb/pcbs",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "pcb",
+                "pcbs"
+              ]
+            },
+            "description": "Get all equipment types (filter data by json body)."
+          },
+          "response": []
+        },
+        {
+          "name": "Get PCB",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/pcb/pcb/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "pcb",
+                "pcb",
+                "1"
+              ]
+            },
+            "description": "Get one equipment type by ID."
+          },
+          "response": []
+        },
+        {
+          "name": "Add PCB",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"A\",\r\n    \"revision\": \"1.0\",\r\n    \"topUrl\": \"abcd\",\r\n    \"bottomUrl\": \"defg\",\r\n    \"comment\": \"ABC\",\r\n    \"verified\": true\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/pcb/pcb",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "pcb",
+                "pcb"
+              ]
+            },
+            "description": "Add new equipment type."
+          },
+          "response": []
+        },
+        {
+          "name": "Update PCB",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"A\",\r\n    \"revision\": \"1.0\",\r\n    \"topUrl\": \"abcd\",\r\n    \"bottomUrl\": \"defg\",\r\n    \"comment\": \"ABC\",\r\n    \"verified\": true\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/pcb/pcb/5",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "pcb",
+                "pcb",
+                "5"
+              ]
+            },
+            "description": "Update existing equipment type."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete PCB",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/pcb/pcb/5",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "pcb",
+                "pcb",
+                "5"
+              ]
+            },
+            "description": "Delete existing equipment type."
+          },
+          "response": []
+        },
+        {
+          "name": "Get PCB BOM Items",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/pcb/pcb-bom-items",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "pcb",
+                "pcb-bom-items"
+              ]
+            },
+            "description": "Get all equipment types (filter data by json body)."
+          },
+          "response": []
+        },
+        {
+          "name": "Get PCB BOM Item",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/pcb/pcb-bom-item/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "pcb",
+                "pcb-bom-item",
+                "1"
+              ]
+            },
+            "description": "Get one equipment type by ID."
+          },
+          "response": []
+        },
+        {
+          "name": "Add PCB BOM Item",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"pcbId\": 1,\r\n    \"inventoryId\": 1,\r\n    \"qtyPerBoard\": 10,\r\n    \"designators\": \"R1-R10\",\r\n    \"valueSpec\": \"10kR\",\r\n    \"allowSubstitute\": true,\r\n    \"comment\": \"abc\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/pcb/pcb-bom-item",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "pcb",
+                "pcb-bom-item"
+              ]
+            },
+            "description": "Add new equipment type."
+          },
+          "response": []
+        },
+        {
+          "name": "Update PCB BOM Item",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"pcbId\": 1,\r\n    \"inventoryId\": 1,\r\n    \"qtyPerBoard\": 10,\r\n    \"designators\": \"R1-R10\",\r\n    \"valueSpec\": \"10kR\",\r\n    \"allowSubstitute\": true,\r\n    \"comment\": \"abc\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/pcb/pcb-bom-item/5",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "pcb",
+                "pcb-bom-item",
+                "5"
+              ]
+            },
+            "description": "Update existing equipment type."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete PCB BOM Item",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/pcb/pcb-bom-item/5",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "pcb",
+                "pcb-bom-item",
+                "5"
+              ]
+            },
+            "description": "Delete existing equipment type."
+          },
+          "response": []
+        }
+      ],
+      "description": "Contains API requests for PCB module.",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "exec": [
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Production",
+      "item": [
+        {
+          "name": "Get Production Orders",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/production/production-orders",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "production",
+                "production-orders"
+              ]
+            },
+            "description": "Get all equipment types (filter data by json body)."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Production Order",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/production/production-order/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "production",
+                "production-order",
+                "1"
+              ]
+            },
+            "description": "Get one equipment type by ID."
+          },
+          "response": []
+        },
+        {
+          "name": "Add Production Order",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"pcbId\": 1,\r\n    \"quantity\": 2,\r\n    \"status\": \"planned\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/production/production-order",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "production",
+                "production-order"
+              ]
+            },
+            "description": "Add new equipment type."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Production Order",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"pcbId\": 1,\r\n    \"quantity\": 2,\r\n    \"status\": \"in_assembly\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/production/production-order/5",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "production",
+                "production-order",
+                "5"
+              ]
+            },
+            "description": "Update existing equipment type."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Production Order",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/production/production-order/5",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "production",
+                "production-order",
+                "5"
+              ]
+            },
+            "description": "Delete existing equipment type."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Production Order Items",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/production/production-order-items",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "production",
+                "production-order-items"
+              ]
+            },
+            "description": "Get all equipment types (filter data by json body)."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Production Order Item",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/production/production-order-item/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "production",
+                "production-order-item",
+                "1"
+              ]
+            },
+            "description": "Get one equipment type by ID."
+          },
+          "response": []
+        },
+        {
+          "name": "Add Production Order Item",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"productionOrderId\": 1,\r\n    \"inventoryId\": 1,\r\n    \"qtyPerBoard\": 10,\r\n    \"requiredQtyTotal\": 10,\r\n    \"consumedQty\": 10,\r\n    \"allowSubstitute\": true,\r\n    \"designators\": \"R1-R10\",\r\n    \"status\": \"ok\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/production/production-order-item",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "production",
+                "production-order-item"
+              ]
+            },
+            "description": "Add new equipment type."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Production Order Item",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"productionOrderId\": 1,\r\n    \"inventoryId\": 1,\r\n    \"qtyPerBoard\": 10,\r\n    \"requiredQtyTotal\": 10,\r\n    \"consumedQty\": 10,\r\n    \"allowSubstitute\": true,\r\n    \"designators\": \"R1-R10\",\r\n    \"status\": \"ok\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/production/production-order-item/5",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "production",
+                "production-order-item",
+                "5"
+              ]
+            },
+            "description": "Update existing equipment type."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Production Order Item",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/production/production-order-item/5",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "production",
+                "production-order-item",
+                "5"
+              ]
+            },
+            "description": "Delete existing equipment type."
+          },
+          "response": []
+        },
+        {
+          "name": "Add Production Orders",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"pcbId\": 1,\r\n    \"quantity\": 2\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/production/production-orders/order",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "production",
+                "production-orders",
+                "order"
+              ]
+            },
+            "description": "Add new equipment type."
+          },
+          "response": []
+        },
+        {
+          "name": "Produce",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"productionOrderId\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/production/production-orders/1/produce",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "production",
+                "production-orders",
+                "1",
+                "produce"
+              ]
+            },
+            "description": "Add new equipment type."
+          },
+          "response": []
+        },
+        {
+          "name": "Recheck",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"productionOrderId\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/production/production-orders/1/recheck",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "production",
+                "production-orders",
+                "1",
+                "recheck"
+              ]
+            },
+            "description": "Add new equipment type."
+          },
+          "response": []
+        }
+      ],
+      "description": "Contains API requests for Production module.",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "exec": [
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": ""
+    }
+  ]
+}
